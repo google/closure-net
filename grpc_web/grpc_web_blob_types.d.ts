@@ -66,6 +66,8 @@ export class XhrIo {
   setResponseType(type: XhrIo.ResponseType): void;
   abort(): void;
   setTimeoutInterval(ms: number): void;
+  getLastUri(): string;
+  isSuccess(): boolean;
 }
 
 
@@ -76,4 +78,17 @@ export class NodeReadableStream {
 
 export class StreamParser {
   // Base class for parsing streams
+}
+
+export class MockXhrIo extends XhrIo {
+  // Production fallbacks
+  getLastUri(): string;
+  isSuccess(): boolean;
+
+  // Test simulation methods (Used in your test file!)
+  simulateResponse(statusCode: number, body: string, headers?: object): void;
+  simulatePartialResponse(data: string, headers?: {[key: string]: string}):
+      void;
+  simulateReadyStateChange(state: number): void;
+  getLastRequestHeaders(): {[key: string]: string}|null;
 }
