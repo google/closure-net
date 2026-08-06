@@ -67,7 +67,7 @@ export interface WebChannelOptions {
   detectBufferingProxy?: boolean;
   longPollingTimeout?: number;
   fastHandshake?: boolean;
-  disableRedac?: boolean;
+  disableRedact?: boolean;
   clientProfile?: string;
   internalChannelParams?: {forwardChannelRequestTimeoutMs?: number;};
   useFetchStreams?: boolean;
@@ -100,3 +100,12 @@ export function getStatEventTarget(): EventTarget;
 export class FetchXmlHttpFactory {
   constructor(options: {});
 }
+
+/**
+ * Sets a custom log handler and optionally sets the root log level.
+ * NOTE: This function is only available in debug builds of the blob.
+ * It will be undefined in production builds.
+ */
+export function setLogHandler(
+    handler: (loggerName: string, message: string) => void,
+    level?: string): void;
